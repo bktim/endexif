@@ -1,6 +1,6 @@
-import { type SyntheticEvent, useState } from 'react';
+import { type SyntheticEvent, useState, Suspense } from 'react';
 import type { FileItem } from '../types';
-import { GpsMap } from './GpsMap';
+import { GpsMap } from './GpsMapLazy';
 import { MetadataPanel } from './MetadataPanel';
 
 interface Props {
@@ -110,10 +110,12 @@ export function FileCard({ item, onDownload, onRemove }: Props) {
                 Contains GPS location: {item.before.gps.latitude.toFixed(5)},{' '}
                 {item.before.gps.longitude.toFixed(5)}
               </p>
-              <GpsMap
-                latitude={item.before.gps.latitude}
-                longitude={item.before.gps.longitude}
-              />
+              <Suspense>
+                <GpsMap
+                  latitude={item.before.gps.latitude}
+                  longitude={item.before.gps.longitude}
+                />
+              </Suspense>
             </>
           )}
           <p className="card__removed">

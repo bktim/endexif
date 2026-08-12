@@ -3,6 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import type { FileItem } from '../types';
 import { FileCard } from './FileCard';
 
+vi.mock('./GpsMapLazy', () => ({
+  GpsMap: (_props: { latitude: number; longitude: number }) => (
+    <figure className="gps-map"><figcaption>Approximate location · rendered locally</figcaption></figure>
+  ),
+  WorldLandDefinition: () => null,
+}));
+
 function renderCard(item: FileItem): string {
   return renderToStaticMarkup(
     <FileCard item={item} onDownload={vi.fn()} onRemove={vi.fn()} />,
