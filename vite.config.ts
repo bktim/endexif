@@ -68,6 +68,8 @@ export default defineConfig({
   worker: { format: 'es' },
   build: {
     target: 'es2022',
-    sourcemap: true,
+    // Do not publish source maps. The repository is public already, and
+    // public maps embed build-machine paths and break hash reproducibility.
+    sourcemap: false,
   },
 });

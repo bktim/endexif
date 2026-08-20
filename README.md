@@ -38,8 +38,9 @@ Privacy claims are cheap. This app is built so you can **verify** them:
    via the zero-dependency [picscrub](https://github.com/fasouto/picscrub)
    library.
 5. **Reproducible builds.** Every CI build publishes SHA-256 checksums of the
-   deployed files. Clone the repo, `npm ci && npm run build`, and compare
-   `dist/` hashes yourself.
+   deployed files. Production source maps are intentionally disabled so the
+   output does not contain build-machine paths. Clone the repo, `npm ci && npm
+   run build`, and compare `dist/` hashes yourself.
 
 ## How it works
 
